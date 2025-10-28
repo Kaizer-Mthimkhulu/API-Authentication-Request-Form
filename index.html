@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>MTLS Authentication Request Form</title>
+</head>
+<body>
+    <div class="container">
+        <h1>API Authentication Request</h1>
+        <p class="subtitle">MTLS Certificate Authentication</p>
+
+        <form id="mtlsForm">
+            <!-- MTLS Certificate Question -->
+            <div class="form-group">
+                <label>Have you requested an MTLS certificate?</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="certYes" name="hasCertificate" value="yes" required>
+                        <label for="certYes">Yes</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="certNo" name="hasCertificate" value="no" required>
+                        <label for="certNo">No</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Certificate Alert -->
+            <div id="noCertAlert" class="alert-box hidden">
+                <p>You need to request an MTLS certificate before proceeding with API authentication.</p>
+                <a href="#" class="btn-link" id="certRequestLink">Request Certificate</a>
+            </div>
+
+            <!-- Certificate Upload Section -->
+            <div id="certUploadSection" class="certificate-section hidden">
+                <div class="upload-option">
+                    <label>Upload Certificate File</label>
+                    <div class="file-input-wrapper">
+                        <input type="file" id="certFile" accept=".pfx">
+                        <p class="info-text">Accepted formats: .pfx</p>
+                    </div>
+                </div>
+
+                <div class="upload-option">
+                    <label>Or send certificate via email to:</label>
+                    <div class="email-input-wrapper">
+                        <input type="email" id="emailAddress" placeholder="Enter email address">
+                    </div>
+                </div>
+            </div>
+
+            <!-- API Type Selection -->
+            <div class="form-group">
+                <label for="apiType">API Type</label>
+                <select id="apiType" required>
+                    <option value="">Select API Type</option>
+                    <option value="gravitee">Gravitee</option>
+                    <option value="kong">KONG</option>
+                    <option value="current">Current API</option>
+                </select>
+            </div>
+
+            <!-- API Access Type -->
+            <div class="form-group">
+                <label>API Access Type</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="internal" name="apiAccess" value="internal" required>
+                        <label for="internal">Internal API</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="public" name="apiAccess" value="public" required>
+                        <label for="public">Public API</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Client Description -->
+            <div class="form-group">
+                <label for="clientDescription">Client Description</label>
+                <textarea id="clientDescription" rows="4" placeholder="Provide additional information about the client (e.g., client name, purpose, contact details, etc.)"></textarea>
+                <p class="info-text">Optional: Add any relevant details about the client or use case</p>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Request</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
